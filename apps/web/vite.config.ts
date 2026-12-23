@@ -15,8 +15,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
         globIgnores: ["og.png"], // only link previews load it
-        // Served by the API, not by the app shell
-        navigateFallbackDenylist: [/^\/api\//, /^\/sitemap\.xml$/],
+        // Served by the API, or real files (og.png, robots.txt, sitemap.xml)
+        navigateFallbackDenylist: [/^\/api\//, /^[^?]*\.\w+(\?|$)/],
         runtimeCaching: [
           {
             urlPattern: /\/api\/v1\/(products|categories|stores)/,
