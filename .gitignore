@@ -21,6 +21,7 @@ out/
 
 # Debug screenshots
 *.png
+!apps/web/public/*.png
 
 # IDE
 .vscode/

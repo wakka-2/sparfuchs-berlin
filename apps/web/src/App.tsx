@@ -5,6 +5,7 @@ import { HomePage } from "./pages/HomePage";
 import { CategoryPage } from "./pages/CategoryPage";
 import { ProductPage } from "./pages/ProductPage";
 import { SearchPage } from "./pages/SearchPage";
+import { TopPage } from "./pages/TopPage";
 import { OffersPage } from "./pages/OffersPage";
 import { ReviewPage } from "./pages/ReviewPage";
 import { ConsentBanner } from "./components/ConsentBanner";
@@ -152,6 +153,7 @@ export function App() {
             <Route path="/kategorie/:slug" element={<CategoryPage />} />
             <Route path="/produkt/:id" element={<ProductPage />} />
             <Route path="/suche" element={<SearchPage />} />
+            <Route path="/top" element={<TopPage />} />
             <Route path="/angebote" element={<OffersPage />} />
             <Route path="/pruefen" element={<ReviewPage />} />
             <Route path="/liste" element={<ShoppingListPage />} />

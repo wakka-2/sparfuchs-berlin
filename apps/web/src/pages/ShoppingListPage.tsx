@@ -6,6 +6,10 @@ import { calculateBasket } from "../lib/api";
 import { Icon } from "../components/Icon";
 import { formatCents } from "../lib/format";
 import { pickOneStore } from "../lib/oneStore";
+import { encodeList, shareUrl } from "../lib/share";
+import { useTitle } from "../hooks/useTitle";
+import { ShareButton } from "../components/ShareButton";
+import { SharedList } from "../components/SharedList";
 
 /** Cheapest store per item this week, grouped by store — the real best buy. */
 function splitPlan(result: BasketResult, listNames: Map<string, string>) {
@@ -47,6 +51,17 @@ interface BasketResult {
 }
 
 export function ShoppingListPage() {
+  const { t } = useTranslation();
+  useTitle(t("basket.title"));
+  return (
+    <>
+      <SharedList />
+      <OwnList />
+    </>
+  );
+}
+
+function OwnList() {
   const { t, i18n } = useTranslation();
   const { items, removeItem, updateQuantity, clear } = useBasketStore();
   const [result, setResult] = useState<BasketResult | null>(null);
@@ -108,6 +123,13 @@ export function ShoppingListPage() {
       <section aria-labelledby="list-heading">
         <div className="mb-4 flex items-center justify-between gap-4">
           <h1 id="list-heading" className="text-3xl font-bold">{t("basket.title")}</h1>
+          <div className="flex flex-wrap items-center justify-end gap-1">
+          <ShareButton
+            content="list"
+            text={[t("share.listText"), ...items.map((i) => `• ${i.quantity > 1 ? `${i.quantity}× ` : ""}${i.name}`)].join("\n")}
+            url={shareUrl("/liste", "list", encodeList(items))}
+            label={t("share.list")}
+          />
           <button
             type="button"
             onClick={() => { if (window.confirm(t("basket.clearConfirm"))) clear(); }}
@@ -116,6 +138,7 @@ export function ShoppingListPage() {
             <Icon name="trash" className="h-4 w-4" />
             {t("basket.clearList")}
           </button>
+          </div>
         </div>
         <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
           {items.map((item) => (

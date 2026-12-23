@@ -87,8 +87,9 @@ export function track(event: string, params: Record<string, string | number> = {
   window.gtag("event", event, params);
 }
 
+/** Without the "#" part: a shared shopping list travels there and stays private. */
 export function trackPageView(path: string) {
-  track("page_view", { page_path: path, page_location: location.href, page_title: document.title });
+  track("page_view", { page_path: path, page_location: location.href.split("#")[0], page_title: document.title });
 }
 
 /** Ask the consent banner to open again (footer "Cookie-Einstellungen"). */

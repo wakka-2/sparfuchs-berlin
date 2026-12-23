@@ -8,6 +8,7 @@ import { PriceKind } from "../components/PriceKind";
 import { ProductGridSkeleton } from "../components/Skeleton";
 import { ErrorState } from "../components/ErrorState";
 import { Icon } from "../components/Icon";
+import { useTitle } from "../hooks/useTitle";
 import { track } from "../lib/analytics";
 
 const CATEGORIES = [
@@ -30,6 +31,7 @@ const STORES = [
  */
 export function OffersPage() {
   const { t, i18n } = useTranslation();
+  useTitle(t("offers.title"));
   const [params, setParams] = useSearchParams();
   const type: OfferType = params.get("typ") === "sortiment" ? "regular" : "offer";
   const store = params.get("markt") ?? undefined;

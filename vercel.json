@@ -9,6 +9,8 @@
     }
   },
   "rewrites": [
+    { "source": "/(top|sitemap\\.xml)", "destination": "/api/[[...route]]" },
+    { "source": "/produkt/(.*)", "destination": "/api/[[...route]]" },
     {
       "source": "/api/(.*)",
       "destination": "/api/[[...route]]"
