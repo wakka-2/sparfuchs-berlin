@@ -40,4 +40,27 @@ describe("analytics consent", () => {
     expect(window.dataLayer!.length).toBe(before);
     expect(window["ga-disable-G-TEST1234"]).toBe(true);
   });
+
+  const pageViews = () =>
+    (window.dataLayer ?? []).map((args) => Array.from(args as ArrayLike<unknown>)).filter((a) => a[1] === "page_view");
+
+  it("counts the page the visitor is on when they accept, once", async () => {
+    vi.stubEnv("VITE_GA_MEASUREMENT_ID", "G-TEST1234");
+    const a = await import("../lib/analytics");
+    a.trackPageView("/"); // the router reports the landing page before any consent
+    a.setConsent("granted");
+    expect(pageViews()).toHaveLength(1);
+    a.setConsent("granted"); // confirming again in the cookie settings
+    expect(pageViews()).toHaveLength(1);
+  });
+
+  it("sends again when consent is withdrawn and then given back", async () => {
+    vi.stubEnv("VITE_GA_MEASUREMENT_ID", "G-TEST1234");
+    const a = await import("../lib/analytics");
+    a.setConsent("granted");
+    a.setConsent("denied");
+    a.setConsent("granted");
+    expect(window["ga-disable-G-TEST1234"]).toBe(false);
+    expect(pageViews()).toHaveLength(2);
+  });
 });

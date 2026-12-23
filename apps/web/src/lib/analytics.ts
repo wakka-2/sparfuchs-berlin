@@ -30,9 +30,10 @@ export function readConsent(): Consent | null {
 let loaded = false;
 
 function load() {
-  if (loaded || !analyticsConfigured()) return;
+  if (!analyticsConfigured()) return;
+  window[`ga-disable-${ID}`] = false; // also when consent is given again after a withdrawal
+  if (loaded) return;
   loaded = true;
-  window[`ga-disable-${ID}`] = false;
   window.dataLayer = window.dataLayer ?? [];
   // gtag must push the arguments object itself, as Google's snippet does.
   window.gtag = function gtag() {
@@ -62,21 +63,18 @@ function unload() {
   }
 }
 
-const listeners = new Set<() => void>();
-export const onConsentChange = (fn: () => void) => {
-  listeners.add(fn);
-  return () => listeners.delete(fn);
-};
-
 export function setConsent(c: Consent) {
+  const before = readConsent();
   try {
     localStorage.setItem(KEY, c);
   } catch {
     /* private mode: the choice lasts for this visit only */
   }
-  if (c === "granted") load();
-  else unload();
-  listeners.forEach((fn) => fn());
+  if (c === "granted") {
+    load();
+    // The router reported this page before consent, when nothing may be sent.
+    if (before !== "granted") trackPageView(location.pathname);
+  } else unload();
 }
 
 /** Call once at start-up: resumes analytics for visitors who already agreed. */
