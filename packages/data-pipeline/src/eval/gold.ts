@@ -79,4 +79,22 @@ export const GOLD: Array<{ name: string; unitText: string; product: string | nul
   { name: "FRANZISKANER Premium-Weißbier", unitText: "je Ka. 20 x 0,5-l-Fl.", product: null },
   { name: "Milka Gingerbread", unitText: "je 300-g-Tafel", product: "Schokolade (Tafel)" },
   { name: "Mini-Tannenbaum", unitText: "je Stück", product: null },
+  // Found by checking every price on the live site (2026-12-23)
+  { name: "Müller Müllermilch", unitText: "je 400-ml-Fl.", product: null },
+  { name: "Milka Pralinés", unitText: "je 110-g-Pckg.", product: null },
+  { name: "WINTERTRAUM Schokoladenkränze", unitText: "200-g-Packung", product: null },
+  { name: "MOSER ROTH Trinkschokolade", unitText: "10x27,5-g-Packung", product: null },
+  { name: "TANDIL Spezialwaschmittel", unitText: "1,5-L-Flasche", product: null },
+  { name: "NATURGUT Bio Putenbrustfilet", unitText: "je 80 g", product: null }, // sliced cold cuts
+  { name: "MÜHLENHOF Frisches Puten-Brustfilet", unitText: "je 400 g", product: "Putenbrust" },
+  { name: "MÜHLENHOF Frische Hähnchen-Innenbrustfilets", unitText: "je 400 g", product: "Hähnchenbrust" },
+  { name: "Original Wagner Steinofen Pizza Salami", unitText: "je 320-g-Pckg.", product: "TK-Pizza" },
+  { name: "WEIHENSTEPHAN Butter oder Die Streichzarte", unitText: "je 250-g-Packg.", product: "Butter" },
+  { name: "DR. OETKER Die Ofenfrische Salami", unitText: "390-g-Packung", product: "TK-Pizza" },
+  { name: "OREO oder PHILADELPHIA Cheesecake", unitText: "je 80-g-Packg.", product: null },
+  { name: "K-CLASSIC Vanillinzucker", unitText: "je 15 Btl. = 120-g-Packg.", product: null },
+  { name: "LANBECK Delikatess Schinkenwürstchen", unitText: "390-g-Glas", product: "Wiener Würstchen" },
+  { name: "VOLVIC Tee", unitText: "1,5-L-Flasche", product: null },
+  { name: "COPPENRATH & WIESE Bunte Sahne-Platte", unitText: "800-g-Packung", product: null },
+  { name: "ALL SEASONS Mandarin-Orangen", unitText: "314-ml-Dose", product: null },
 ];

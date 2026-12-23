@@ -35,7 +35,7 @@ export function unitPrice(
 
   if (kind === "Stück") {
     // The store's own per-piece price: "(pro Anwendung = 0.08)", "(1 WL = 0,25 €)"
-    const per = text.match(new RegExp(`(?:pro|1)\\s*(?:stück|anwendung|wl|waschladung)\\s*=\\s*(${NUM})`, "i"));
+    const per = text.match(new RegExp(`(?:pro|1)\\s*(?:stück|stueck|anwendung|wl|waschladung)\\s*=\\s*(${NUM})`, "i"));
     if (per) return num(per[1]);
     // A weight or volume without a piece count is a pack, not a piece.
     // "32x200-Blatt": x directly followed by a digit is still a multiplier.

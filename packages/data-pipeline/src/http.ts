@@ -31,6 +31,9 @@ export function berlinDate(now: Date = new Date()): string {
   return now.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 }
 
+/** Flyer weeks run Monday to Saturday; shops are closed on Sunday. */
+export const isSunday = (isoDate: string) => new Date(`${isoDate}T12:00:00Z`).getUTCDay() === 0;
+
 /** ISO date of the Saturday in the same Mon–Sat week as `isoDate` (flyer weeks end Saturday). */
 export function saturdayOf(isoDate: string): string {
   const d = new Date(`${isoDate}T12:00:00Z`);

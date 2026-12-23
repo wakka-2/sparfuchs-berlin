@@ -32,14 +32,18 @@ export interface StoreSource {
   fetchOffers(): Promise<Offer[]>;
 }
 
+/** The store can be read, but no flyer is valid today (Sunday, public holidays). Not a failure. */
+export class NoFlyerToday extends Error {}
+
 /** Pipeline run summary */
 export interface PipelineRunResult {
   storeSlug: string;
   /**
    * blocked = the store showed a bot check: nothing was written, existing
    * prices stay until they expire. A warning, not a failure of ours.
+   * no_flyer = nothing is on offer today (NoFlyerToday); nothing was written.
    */
-  status: "success" | "failed" | "blocked";
+  status: "success" | "failed" | "blocked" | "no_flyer";
   /** Offers read from the store */
   productsFetched: number;
   /** Catalog products that got a current price */
