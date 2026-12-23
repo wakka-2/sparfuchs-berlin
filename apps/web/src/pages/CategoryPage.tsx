@@ -2,6 +2,7 @@ import { useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { fetchProducts, fetchCategories } from "../lib/api";
 import { useApi } from "../hooks/useApi";
+import { useTitle } from "../hooks/useTitle";
 import { ProductCard } from "../components/ProductCard";
 import { CategoryNav } from "../components/CategoryNav";
 import { ProductGridSkeleton, CategoryNavSkeleton } from "../components/Skeleton";
@@ -16,6 +17,7 @@ export function CategoryPage() {
   const products = useApi(() => fetchProducts({ category: slug, limit: 100 }), [slug]);
 
   const current = categories.data?.find((c) => c.slug === slug);
+  useTitle(current?.name);
   const all = products.data?.products ?? [];
   const onOffer = all.filter((p) => p.prices.length > 0);
   const notOnOffer = all.filter((p) => p.prices.length === 0);

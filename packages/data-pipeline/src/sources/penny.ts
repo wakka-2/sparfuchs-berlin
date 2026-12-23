@@ -5,8 +5,8 @@
  * section (/.rest/offers/by-category/<year>-<week>/<section>). We read the
  * section list from the page and then fetch the JSON directly.
  */
-import type { Offer, StoreSource } from "../types.js";
-import { fetchText, berlinDate, saturdayOf } from "../http.js";
+import { NoFlyerToday, type Offer, type StoreSource } from "../types.js";
+import { fetchText, berlinDate, isSunday, saturdayOf } from "../http.js";
 
 const BASE = "https://www.penny.de";
 const OFFERS_URL = `${BASE}/angebote`;
@@ -88,6 +88,8 @@ export class PennySource implements StoreSource {
 
   async fetchOffers(): Promise<Offer[]> {
     const today = berlinDate();
+    // On Sunday penny.de already shows next week, and last week's data is gone (404).
+    if (isSunday(today)) throw new NoFlyerToday("penny: no flyer on Sunday");
     const sections = parsePennySections(await fetchText(OFFERS_URL), today);
     if (sections.length === 0) throw new Error("penny: no flyer sections found — page structure changed");
 

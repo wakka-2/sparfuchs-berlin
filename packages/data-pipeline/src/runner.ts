@@ -3,7 +3,7 @@ import { db, schema, closeDb } from "./db.js";
 import { closeBrowser } from "./browser.js";
 import { rankOffers, priceProblem, CATALOG } from "./catalog.js";
 import { suggestMatchReviews, loadDecisions, queueReview, priceKey, acceptRepeatedJump } from "./review.js";
-import type { Offer, StoreSource, PipelineRunResult } from "./types.js";
+import { NoFlyerToday, type Offer, type StoreSource, type PipelineRunResult } from "./types.js";
 import { berlinDate, saturdayOf } from "./http.js";
 import { offerFacts } from "./offerFacts.js";
 
@@ -68,6 +68,9 @@ export async function runPipelineForStore(
     if (offers.length === 0) throw new Error("store returned 0 offers — scraper needs attention");
   } catch (error) {
     const msg = error instanceof Error ? error.message : String(error);
+    if (error instanceof NoFlyerToday) {
+      return finish({ status: "no_flyer", productsFetched: 0, productsUpdated: 0, productsFailed: 0, errors: [msg] });
+    }
     const status = isBotCheck(msg) ? "blocked" : "failed";
     console.error(`[pipeline] ${source.storeSlug}: ${status.toUpperCase()} — ${msg}`);
     return finish({ status, productsFetched: 0, productsUpdated: 0, productsFailed: 0, errors: [msg] });
@@ -75,13 +78,13 @@ export async function runPipelineForStore(
 
   // Health check before writing anything: a page that loaded only partly would
   // otherwise delete the prices of every product it did not show.
-  const [previous] = await db
-    .select({ fetched: schema.pipelineRuns.productsFetched })
+  const previousRuns = await db
+    .select({ startedAt: schema.pipelineRuns.startedAt, fetched: schema.pipelineRuns.productsFetched })
     .from(schema.pipelineRuns)
     .where(and(eq(schema.pipelineRuns.storeId, store.id), eq(schema.pipelineRuns.status, "success")))
     .orderBy(desc(schema.pipelineRuns.startedAt))
-    .limit(1);
-  const drop = offerDrop(previous?.fetched, offers.length);
+    .limit(40); // about three weeks at two runs a day
+  const drop = offerDrop(lastComparableCount(previousRuns, berlinDate()), offers.length);
   if (drop) {
     console.error(`[pipeline] ${source.storeSlug}: FAILED health check — ${drop}`);
     return finish({ status: "failed", productsFetched: offers.length, productsUpdated: 0, productsFailed: 0, errors: [drop] });
@@ -367,6 +370,19 @@ export async function runOnce(sources: StoreSource[]): Promise<void> {
 /** The store answered with a "prove you're human" page rather than its offers. */
 export function isBotCheck(message: string): boolean {
   return /mensch bist|captcha|are you (a )?human|access denied|zugriff verweigert|nur einen moment/i.test(message);
+}
+
+/**
+ * Offer count of the newest good run from the same part of the flyer week.
+ * Flyers grow on Thursday ("ab Donnerstag"), so Monday-Wednesday is always far
+ * smaller than the Saturday before. `runs` must be newest first.
+ */
+export function lastComparableCount(
+  runs: Array<{ startedAt: Date; fetched: number }>,
+  today: string,
+): number | undefined {
+  const early = (isoDate: string) => [1, 2, 3].includes(new Date(`${isoDate}T12:00:00Z`).getUTCDay());
+  return (runs.find((r) => early(berlinDate(r.startedAt)) === early(today)) ?? runs[0])?.fetched;
 }
 
 /** Why this run's offer count is not believable next to the last good run, or null. */

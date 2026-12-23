@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { parseAldi, parseAldiCategory } from "../sources/aldi.js";
-import { parseKaufland, berlinStoreIds, mergeBranches } from "../sources/kaufland.js";
+import { parseKaufland, berlinStoreIds, mergeBranches, noneValidToday } from "../sources/kaufland.js";
 import { parsePennySections, parsePennyTiles, isoWeek, berlinRegion } from "../sources/penny.js";
 import { parseReweTiles } from "../sources/rewe.js";
-import { saturdayOf } from "../http.js";
+import { saturdayOf, isSunday } from "../http.js";
 
 // Fixtures are trimmed copies of the stores' real payloads (week 47/2026).
 
@@ -151,5 +151,24 @@ describe("Berlin, not the national default", () => {
     const o = (name: string, price: number) => ({ name, price, unitText: "je 250 g" });
     const merged = mergeBranches([[o("Butter", 1.29), o("Käse", 2.99)], [o("Butter", 1.29)], [o("Butter", 1.49), o("Milch", 0.99)]]);
     expect(merged.map((x) => `${x.name} ${x.price}`).sort()).toEqual(["Butter 1.29", "Käse 2.99", "Milch 0.99"]);
+  });
+});
+
+describe("days without a flyer", () => {
+  const page = (offers: object[]) =>
+    `<script>window.SSR['x'] = ${JSON.stringify({ props: { offerData: { cycles: [{ categories: [{ offers }] }] } } })}</script>`;
+  const offer = { offerId: "1", title: "Butter", price: 1.39, unit: "je 250 g", salesFrom: "2026-12-21", salesTo: "2026-12-24" };
+
+  it("knows Sunday", () => {
+    expect(isSunday("2026-12-27")).toBe(true);
+    expect(isSunday("2026-12-26")).toBe(false);
+  });
+
+  it("tells a holiday gap (dated offers, none today) from a broken page", () => {
+    expect(noneValidToday([page([offer])], "2026-12-25")).toBe(true);
+    expect(noneValidToday([page([offer])], "2026-12-24")).toBe(false);
+    expect(noneValidToday([page([])], "2026-12-25")).toBe(false);
+    expect(noneValidToday(["<html></html>"], "2026-12-25")).toBe(false);
+    expect(noneValidToday([page([{ ...offer, salesTo: undefined }])], "2026-12-25")).toBe(false);
   });
 });

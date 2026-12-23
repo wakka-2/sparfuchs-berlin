@@ -108,6 +108,10 @@ export function HomePage() {
             <section aria-labelledby="top-heading">
               <SectionHeading id="top-heading" icon="trophy" title={t("home.topSavings")} hint={t("home.topSavingsHint")} />
               <Grid products={topSavings} />
+              <Link to="/top" className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-900">
+                {t("top.link")}
+                <Icon name="chevronRight" className="h-4 w-4" />
+              </Link>
             </section>
           )}
 

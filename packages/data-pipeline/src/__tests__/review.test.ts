@@ -11,6 +11,18 @@ describe("priceProblem", () => {
     expect(priceProblem("Butter", 5.16)).toBeNull();
   });
 
+  // Real discounter prices (Aldi Nord, Penny, REWE, 2026-12-23) that were held back by mistake.
+  it.each([
+    ["Clementinen / Mandarinen", 0.99],
+    ["Eiscreme", 1.15],
+    ["Zahnpasta", 4.4],
+    ["Duschgel", 1.73],
+    ["Shampoo", 1.9],
+    ["Geschirrspültabs", 0.04],
+  ])("accepts a real low price for %s", (product, unitPrice) => {
+    expect(priceProblem(product, unitPrice)).toBeNull();
+  });
+
   it("holds a unit price outside the product's plausible range", () => {
     expect(priceProblem("Sahne", 0.4)).toMatch(/außerhalb von 2,00–8,00 €\/L/);
     expect(priceProblem("Eier", 1.5)).toMatch(/außerhalb/);
@@ -134,7 +146,7 @@ describe("classifyNames", () => {
   });
 });
 
-import { isBotCheck, offerDrop } from "../runner.js";
+import { isBotCheck, lastComparableCount, offerDrop } from "../runner.js";
 
 describe("pipeline health", () => {
   it("recognises a bot check as blocked, not as our failure", () => {
@@ -146,5 +158,27 @@ describe("pipeline health", () => {
     expect(offerDrop(435, 120)).toMatch(/120 offers.*435/);
     expect(offerDrop(435, 390)).toBeNull(); // normal week-to-week change
     expect(offerDrop(undefined, 5)).toBeNull(); // first run
+  });
+
+  // Penny's real counts: the flyer grows on Thursday, so Monday is always smaller than Saturday.
+  const runs = [
+    { startedAt: new Date("2026-12-12T19:06:00Z"), fetched: 316 }, // Saturday
+    { startedAt: new Date("2026-12-09T17:30:00Z"), fetched: 201 }, // Wednesday
+  ];
+  it("compares a Monday flyer with the last Monday-Wednesday one, not with Saturday's", () => {
+    expect(lastComparableCount(runs, "2026-12-14")).toBe(201);
+    expect(offerDrop(lastComparableCount(runs, "2026-12-14"), 165)).toBeNull();
+    expect(offerDrop(lastComparableCount(runs, "2026-12-14"), 60)).toMatch(/60 offers/);
+  });
+
+  it("compares Thursday-Sunday with the last Thursday-Sunday run", () => {
+    expect(lastComparableCount(runs, "2026-12-17")).toBe(316);
+  });
+
+  it("uses the Berlin day of a run, and the newest run when none is comparable", () => {
+    // Sunday 23:30 UTC is already Monday in Berlin.
+    expect(lastComparableCount([{ startedAt: new Date("2026-12-13T23:30:00Z"), fetched: 165 }, ...runs], "2026-12-15")).toBe(165);
+    expect(lastComparableCount(runs.slice(0, 1), "2026-12-14")).toBe(316);
+    expect(lastComparableCount([], "2026-12-14")).toBeUndefined();
   });
 });

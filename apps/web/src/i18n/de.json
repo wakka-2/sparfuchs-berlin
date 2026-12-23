@@ -232,5 +232,27 @@
     "drogerie": "Drogerie & Baby",
     "haushalt": "Haushalt & Tier",
     "sonstiges": "Sonstiges"
+  },
+  "share": {
+    "product": "Angebot teilen",
+    "list": "Liste teilen",
+    "top": "Top 5 teilen",
+    "copied": "Link kopiert",
+    "failed": "Teilen nicht möglich",
+    "productText": "{{name}} für {{price}} bei {{store}} – gefunden mit Sparfuchs Berlin:",
+    "listText": "Unsere Einkaufsliste:",
+    "receivedTitle": "Jemand hat dir eine Einkaufsliste geschickt",
+    "receivedEmpty": "Die Produkte auf dieser Liste gibt es bei uns nicht mehr.",
+    "receivedAdd": "Zu meiner Liste hinzufügen",
+    "receivedDismiss": "Schließen"
+  },
+  "top": {
+    "title": "Top 5 der Woche",
+    "subtitle": "Hier unterscheiden sich die Preise der Berliner Supermärkte gerade am stärksten.",
+    "link": "Top 5 der Woche ansehen und teilen",
+    "shareIntro": "Die 5 größten Preisunterschiede in Berlins Supermärkten diese Woche:",
+    "compare": "{{best}} statt {{dearest}} bei {{store}}",
+    "empty": "Gerade gibt es keine Wochenangebote zum Vergleichen. Neue kommen am Montag.",
+    "method": "Verglichen wird der Preis pro Kilo oder Liter mit dem teuersten der vier Märkte. Marke und Packungsgröße können sich unterscheiden."
   }
 }

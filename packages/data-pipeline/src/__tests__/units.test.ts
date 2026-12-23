@@ -38,6 +38,7 @@ describe("unitPrice", () => {
     expect(unitPrice(o(4.99, "je 20 WL-Fl.", "(1 WL = 0,25 €)"), "Stück")).toBeCloseTo(0.25);
     expect(unitPrice(o(7.99, "je", "(pro Anwendung = 0.08)"), "Stück")).toBeCloseTo(0.08);
     expect(unitPrice(o(2.49, "10-Stück-Packung"), "Stück")).toBeCloseTo(0.249);
+    expect(unitPrice(o(0.19, "Stück", "1 stueck = 0.19"), "Stück")).toBeCloseTo(0.19); // Aldi spells it out
     // a weight with no piece count is a pack, not a piece
     expect(unitPrice(o(1.49, "250-g-Packung"), "Stück")).toBeNull();
   });

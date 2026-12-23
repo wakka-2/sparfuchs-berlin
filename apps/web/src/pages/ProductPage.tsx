@@ -2,6 +2,9 @@ import { useParams, Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { fetchProduct } from "../lib/api";
 import { useApi } from "../hooks/useApi";
+import { useTitle } from "../hooks/useTitle";
+import { shareUrl } from "../lib/share";
+import { ShareButton } from "../components/ShareButton";
 import { AddToListButton } from "../components/AddToListButton";
 import { PriceHistory } from "../components/PriceHistory";
 import { ErrorState } from "../components/ErrorState";
@@ -16,6 +19,7 @@ export function ProductPage() {
   const { t, i18n } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const { data: product, loading, error } = useApi(() => fetchProduct(id!), [id]);
+  useTitle(product?.name);
 
   if (loading) {
     return (
@@ -81,7 +85,17 @@ export function ProductPage() {
             </div>
           )}
 
-          <div className="max-w-sm"><AddToListButton productId={product.id} productName={product.name} /></div>
+          <div className="flex max-w-lg flex-wrap items-center gap-3">
+            <div className="min-w-60 flex-1"><AddToListButton productId={product.id} productName={product.name} /></div>
+            {best && (
+              <ShareButton
+                content="product"
+                text={t("share.productText", { name: product.name, price: priceLines(best).main, store: best.store_name })}
+                url={shareUrl(`/produkt/${product.id}`, "product")}
+                label={t("share.product")}
+              />
+            )}
+          </div>
         </div>
       </div>
 

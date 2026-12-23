@@ -232,5 +232,27 @@
     "drogerie": "Personal care & baby",
     "haushalt": "Household & pets",
     "sonstiges": "Other"
+  },
+  "share": {
+    "product": "Share this offer",
+    "list": "Share list",
+    "top": "Share the top 5",
+    "copied": "Link copied",
+    "failed": "Sharing not possible",
+    "productText": "{{name}} for {{price}} at {{store}} – found with Sparfuchs Berlin:",
+    "listText": "Our shopping list:",
+    "receivedTitle": "Someone sent you a shopping list",
+    "receivedEmpty": "The products on this list are no longer available here.",
+    "receivedAdd": "Add to my list",
+    "receivedDismiss": "Close"
+  },
+  "top": {
+    "title": "Top 5 of the week",
+    "subtitle": "Where prices in Berlin's supermarkets differ the most right now.",
+    "link": "See and share the top 5 of the week",
+    "shareIntro": "The 5 biggest price gaps in Berlin's supermarkets this week:",
+    "compare": "{{best}} instead of {{dearest}} at {{store}}",
+    "empty": "There are no weekly offers to compare right now. New ones arrive on Monday.",
+    "method": "Compares the price per kilo or litre with the most expensive of the four stores. Brand and pack size may differ."
   }
 }
