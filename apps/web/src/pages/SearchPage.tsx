@@ -14,7 +14,7 @@ export function SearchPage() {
   const [searchParams] = useSearchParams();
   const query = searchParams.get("q") ?? "";
   useEffect(() => {
-    if (query.length >= 2) track("search", { search_term: query, source: "header" });
+    if (query.length >= 2) track("search", { search_term: query, search_source: "header" });
   }, [query]);
   const { data: results, loading, error } = useApi(
     () => (query.length >= 2 ? searchProducts(query, 20) : Promise.resolve([])),

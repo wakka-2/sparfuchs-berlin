@@ -62,7 +62,7 @@ export function OffersPage() {
   };
 
   useEffect(() => {
-    if (q) track("search", { search_term: q, source: "offers" });
+    if (q) track("search", { search_term: q, search_source: "offers" });
   }, [q]);
 
   // Debounce typing into the URL; a search needs at least 2 characters.

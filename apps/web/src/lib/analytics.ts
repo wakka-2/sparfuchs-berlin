@@ -82,7 +82,10 @@ export function initAnalytics() {
   if (readConsent() === "granted") load();
 }
 
-export function track(event: string, params: Record<string, string | number> = {}) {
+/** Google reads these names as the visit's traffic source, so an event must never use them. */
+type EventParams = Record<string, string | number> & { source?: never; medium?: never; campaign?: never };
+
+export function track(event: string, params: EventParams = {}) {
   if (!loaded || readConsent() !== "granted" || !window.gtag) return;
   window.gtag("event", event, params);
 }
